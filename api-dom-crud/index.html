@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directorio de usuarios CRUD</title>
+    <link rel="stylesheet" href="./css/estilos.css">
+    <script src="./js/app.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Directorio de usuarios</h1>
+        <p>Gestión de registros mediante una API REST pública</p>
+    </header>
+
+    <main>
+
+        <section class="panel">
+            <h2>Consultar usuarios</h2>
+            <div class="controles">
+                <button id="btnCargar" type="button">Cargar usuarios</button>
+                <div class="campo">
+                    <label for="idUsuario">Buscar por ID</label>
+                    <input type="number" id="idUsuario" min="1" step="1" placeholder="Ingrese ID" disabled>
+                </div>
+                <button id="btnBuscar" type="button" disabled>Buscar</button>
+                <button id="btnLimpiar" type="button" class="secundario" disabled>Limpiar resultados</button>
+            </div>
+        </section>
+
+        <section class="panel" id="panelFormulario">
+            <h2 id="tituloFormulario">Crear usuario</h2>
+            <p id="detalleFormulario">Cargue los usuarios para comenzar a gestionar los registros.</p>
+            <form id="formUsuario" novalidate>
+                <fieldset id="camposUsuario" disabled>
+                    <div class="campos">
+                        <div class="campo">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" required maxlength="100" placeholder="Ej. Ana Pérez">
+                        </div>
+                        <div class="campo">
+                            <label for="nombreUsuario">Nombre de usuario</label>
+                            <input type="text" id="nombreUsuario" required maxlength="60" placeholder="Ej. ana.perez">
+                            <small>Debe ser único en el directorio.</small>
+                        </div>
+                        <div class="campo">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" required maxlength="120" placeholder="Ej. ana@example.com">
+                            <small>Debe ser único en el directorio.</small>
+                        </div>
+                        <div class="campo">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" required maxlength="50"  placeholder="Ej. +593 99 123 4567" aria-describedby="ayudaTelefono">
+                            <small id="ayudaTelefono">
+                                Ingrese entre 7 y 15 dígitos. Puede usar + al inicio,
+                                espacios, guiones, puntos, paréntesis y una extensión como x123.
+                            </small>
+                        </div>
+                        <div class="campo">
+                            <label for="ciudad">Ciudad</label>
+                            <input type="text" id="ciudad" required maxlength="100" placeholder="Ej. Quito">
+                        </div>
+                        <div class="campo">
+                            <label for="sitioWeb">Sitio web</label>
+                            <input type="text" id="sitioWeb" required maxlength="200" placeholder="Ej. example.com">
+                        </div>
+                    </div>
+                    <p id="errorFormulario" role="alert" hidden></p>
+                    <div class="accionesFormulario">
+                        <button id="btnGuardar" type="submit">Crear usuario</button>
+                        <button id="btnCancelar" type="button" class="secundario">Limpiar formulario</button>
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+
+        <section class="resultados" aria-label="Resultados de usuarios">
+            <h2>Usuarios registrados</h2>
+            <p id="totalUsuarios">Total de usuarios: 0</p>
+            <p id="estado" role="status">Seleccione Cargar usuarios para iniciar.</p>
+            <section id="usuarios"></section>
+        </section>
+    </main>
+</body>
+</html>

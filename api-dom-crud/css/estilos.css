@@ -1,0 +1,296 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f1f5f4;
+    color: #203530;
+}
+
+header {
+    background: #174b43;
+    color: white;
+    padding: clamp(24px, 5vw, 38px) clamp(12px, 4vw, 24px);
+    text-align: center;
+}
+
+header h1 {
+    margin: 10px 0;
+    font-size: clamp(24px, 5vw, 36px);
+}
+
+header p {
+    margin: 8px 0;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: clamp(16px, 4vw, 28px) clamp(12px, 3vw, 24px);
+}
+
+.panel {
+    background: white;
+    padding: clamp(14px, 3vw, 24px);
+    margin-bottom: 20px;
+    border: 1px solid #d5e3df;
+    border-radius: 12px;
+}
+
+.panel h2, .resultados h2 {
+    margin: 0 0 14px;
+    font-size: 22px;
+}
+
+#detalleFormulario {
+    color: #506b64;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0 0 18px;
+}
+
+.controles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+}
+
+.controles > * {
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 16px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input, button {
+    width: 100%;
+    min-width: 0;
+    font: inherit;
+    padding: 11px 15px;
+    border-radius: 7px;
+}
+
+input {
+    color: #203530;
+    background: white;
+    border: 1px solid #8ba9a1;
+}
+
+#ayudaTelefono {
+    color: #506b64;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+#errorFormulario {
+    color: #a32525;
+    background: #fce9e9;
+    border-left: 4px solid #a32525;
+    padding: 12px;
+    margin: 16px 0 0;
+    line-height: 1.5;
+}
+
+input[aria-invalid="true"] {
+    border-color: #a32525;
+    outline: 2px solid #a32525;
+    outline-offset: 1px;
+}
+
+input:focus, button:focus-visible, a:focus-visible {
+    outline: 2px solid #368c77;
+    outline-offset: 2px;
+}
+
+button {
+    cursor: pointer;
+    border: 1px solid #236b5c;
+    background: #236b5c;
+    color: white;
+    font-weight: bold;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+button:hover {
+    background: #174b43;
+}
+
+button:disabled, input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.secundario {
+    background: white;
+    color: #236b5c;
+}
+
+.secundario:hover {
+    background: #e4f0ec;
+}
+
+.accionesFormulario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.accionesFormulario button {
+    flex: 0 1 220px;
+}
+
+#totalUsuarios {
+    font-weight: bold;
+    margin: 12px 0 8px;
+}
+
+#estado {
+    color: #506b64;
+    margin: 0 0 18px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+#estado.error {
+    color: #a32525;
+}
+
+#estado.exito {
+    color: #14624f;
+}
+
+#usuarios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: clamp(12px, 3vw, 20px);
+}
+
+#usuarios article {
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border: 1px solid #d5e3df;
+    border-top: 4px solid #368c77;
+    min-width: 0;
+    padding: clamp(14px, 3vw, 20px);
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+article h3 {
+    font-size: 20px;
+    margin: 0 0 12px;
+}
+
+article p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 4px 0;
+}
+
+article a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #14624f;
+    font-weight: bold;
+}
+
+.origen {
+    color: #506b64;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.accionesTarjeta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 16px;
+    margin-top: auto;
+}
+
+.accionesTarjeta button {
+    flex: 1 1 90px;
+    padding: 9px 10px;
+    font-size: 14px;
+}
+
+.eliminar {
+    background: white;
+    border-color: #a32525;
+    color: #a32525;
+}
+
+.eliminar:hover {
+    background: #fce9e9;
+}
+
+@media (max-width: 768px) {
+    main {
+        padding: 20px 16px;
+    }
+
+    .controles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: end;
+    }
+
+    .campos, #usuarios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 24px 12px;
+    }
+
+    main {
+        padding: 16px 12px;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    .controles, .campos, #usuarios {
+        grid-template-columns: 1fr;
+    }
+
+    .accionesFormulario {
+        flex-direction: column;
+    }
+
+    .accionesFormulario button {
+        flex: 0 0 auto;
+    }
+}
