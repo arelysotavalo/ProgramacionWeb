@@ -46,6 +46,12 @@ Para detener el contenedor:
 docker stop directorio-crud
 ```
 
+Docker Hub
+
+```bash
+docker run -d -p 8080:80 --name directorio-crud arelysotavalo/api-dom.crud:latest
+```
+
 ## Verificación de las peticiones HTTP
 
 Abrir las herramientas de desarrollo del navegador
